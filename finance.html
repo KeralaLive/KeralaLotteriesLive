@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Money & Finance Kerala | EMI Calculator, Gold Rate, FD Rate</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#f6f8fa;color:#222}
+.header{background:#0f3d2e;color:#fff;padding:16px;text-align:center}
+.header a{color:#ffd700;text-decoration:none;font-size:14px}
+.container{max-width:800px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.card h2{font-size:19px;margin-bottom:12px;color:#0f3d2e}
+label{font-size:14px;display:block;margin-top:10px}
+input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin-top:5px;font-size:16px}
+button{width:100%;background:#0f3d2e;color:#fff;border:0;padding:13px;border-radius:10px;font-size:16px;font-weight:700;margin-top:14px;cursor:pointer}
+.result{background:#e8f5e9;padding:14px;border-radius:10px;margin-top:14px;font-size:17px;font-weight:700;text-align:center;color:#0f3d2e}
+.gold-box{display:flex;justify-content:space-between;background:#fff8e1;padding:14px;border-radius:10px;border:1px solid #ffe082}
+.gold-box b{font-size:18px;color:#b8860b}
+.small{font-size:13px;color:#777;margin-top:8px;text-align:center}
+.footer{text-align:center;padding:20px;color:#888;font-size:13px}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>💰 Money Kerala - Finance</h1>
+<p>EMI Calculator | Gold Rate | FD Calculator</p>
+<a href="index.html">← Lottery Results-lekku Thirichu Pokku</a>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h2>🪙 Kerala Gold Rate Today</h2>
+<div class="gold-box">
+<div>22K - 1 Pavan (8g)<br><b id="gold22">₹ 68,500*</b></div>
+<div>24K - 1g<br><b id="gold24">₹ 9,412*</b></div>
+</div>
+<p class="small">* Approximate rate. Daily update cheyyum.</p>
+</div>
+
+<div class="card">
+<h2>🏦 EMI Calculator</h2>
+<label>Loan Amount (₹)</label>
+<input type="number" id="loan" value="500000" placeholder="Ex: 500000">
+<label>Interest Rate (% per year)</label>
+<input type="number" id="rate" value="9" placeholder="Ex: 9">
+<label>Years</label>
+<input type="number" id="years" value="5" placeholder="Ex: 5">
+<button onclick="calcEMI()">EMI Calculate Cheyyu</button>
+<div class="result" id="emiResult">EMI ivide kaanikkum</div>
+</div>
+
+<div class="card">
+<h2>🏛️ FD Calculator - 1 Lakh-nu Ethu Kittum?</h2>
+<label>Deposit Amount (₹)</label>
+<input type="number" id="fdAmt" value="100000">
+<label>Interest Rate %</label>
+<input type="number" id="fdRate" value="7.5">
+<label>Years</label>
+<input type="number" id="fdYears" value="5">
+<button onclick="calcFD()">FD Calculate Cheyyu</button>
+<div class="result" id="fdResult">FD Maturity ivide kaanikkum</div>
+</div>
+
+<div class="card">
+<h2>📚 Kerala Money Tips</h2>
+<p style="line-height:1.7;font-size:15px">
+✅ Lottery kittiya paisa FD-il idu - 7.5% interest kittum<br>
+✅ Gold loan edukkan munpu 2-3 bank-il rate nokku<br>
+✅ EMI ninte salary-ude 40% il koodaruthu<br>
+✅ Emergency fund aayi 6 masathe salary separate aayi vekku
+</p>
+</div>
+
+</div>
+<div class="footer">© KeralaLotteriesLive.in - Money Kerala Page</div>
+
+<script>
+function calcEMI(){
+let P=parseFloat(document.getElementById('loan').value);
+let r=parseFloat(document.getElementById('rate').value)/1200;
+let n=parseFloat(document.getElementById('years').value)*12;
+let emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+let total=emi*n;
+document.getElementById('emiResult').innerHTML="Monthly EMI: ₹ "+Math.round(emi).toLocaleString('en-IN')+"<br><span style='font-size:14px;font-weight:400'>Total Payable: ₹ "+Math.round(total).toLocaleString('en-IN')+"</span>";
+}
+function calcFD(){
+let P=parseFloat(document.getElementById('fdAmt').value);
+let r=parseFloat(document.getElementById('fdRate').value)/100;
+let n=parseFloat(document.getElementById('fdYears').value);
+let mat=P*Math.pow(1+r,n);
+document.getElementById('fdResult').innerHTML="Maturity: ₹ "+Math.round(mat).toLocaleString('en-IN')+"<br><span style='font-size:14px;font-weight:400'>Interest: ₹ "+Math.round(mat-P).toLocaleString('en-IN')+"</span>";
+}
+calcEMI(); calcFD();
+</script>
+</body>
+</html>
