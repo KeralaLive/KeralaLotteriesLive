@@ -1,24 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
   <url>
     <loc>https://keralalotterieslive.in/</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
+
   <url>
-    <loc>https://keralalotterieslive.in/03-12-2026-karunya-plus-kn-652-result.html</loc>
+    <loc>https://keralalotterieslive.in/03-12-26-karunya-plus-kn-592-result.html</loc>
     <lastmod>2026-12-03</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
+
   <url>
-    <loc>https://keralalotterieslive.in/04-12-2026-suvarna-keralam-sk-80-result-today.html</loc>
+    <loc>https://keralalotterieslive.in/04-12-26-nirmal-nr-441-result.html</loc>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://keralalotterieslive.in/05-12-26-karunya-kr-702-result.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://keralalotterieslive.in/06-12-26-samrudhi-sm-84-result.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://keralalotterieslive.in/07-12-26-bhagyathara-bt-83-result.html</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
-    <loc>https://keralalotterieslive.in/07-12-26-bhagyathara-bt-83-result.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </urlset>
+
+</urlset>
