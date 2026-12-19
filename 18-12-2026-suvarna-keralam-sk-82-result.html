@@ -104,13 +104,17 @@ h2{font-size:21px;margin:24px 0 12px;color:#9a3412}
 
 <script>
 function speakResult(){
+window.speechSynthesis.cancel();
 var text = document.getElementById('voiceText').innerText;
 var msg = new SpeechSynthesisUtterance(text);
-msg.lang = 'ml-IN';
+var voices = window.speechSynthesis.getVoices();
+var v = voices.find(x=>x.lang==='ml-IN') || voices.find(x=>x.lang==='en-IN') || voices.find(x=>x.lang.startsWith('en')) || voices[0];
+if(v) msg.voice = v;
+msg.lang = v ? v.lang : 'en-IN';
 msg.rate = 0.9;
-window.speechSynthesis.cancel();
 window.speechSynthesis.speak(msg);
 }
+window.speechSynthesis.onvoiceschanged = function(){ window.speechSynthesis.getVoices(); };
 function chk(){
 var v=document.getElementById('t').value.trim().toUpperCase().replace(/\s+/g,' ');
 var r=document.getElementById('r');
