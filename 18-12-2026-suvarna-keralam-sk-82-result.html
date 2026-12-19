@@ -25,6 +25,8 @@ body{background:#fff7ed;color:#1c1917}
 .hero b{display:block;font-size:34px;color:#fbbf24;margin:10px 0;line-height:1.1}
 .hero p{font-size:14px;opacity:.9;line-height:1.6}
 .tag{display:inline-block;background:#f59e0b;color:#111;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:900;margin-top:10px}
+.voice{background:#fff;border:2px solid #f59e0b;border-radius:16px;padding:18px;text-align:center;margin:14px 0}
+.voice button{background:#16a34a;color:#fff;border:0;padding:13px 25px;border-radius:50px;font-size:16px;font-weight:800;cursor:pointer}
 .check{background:#fff;border:2px solid #f59e0b;border-radius:16px;padding:18px;text-align:center;margin:14px 0}
 .check input{padding:13px;border-radius:10px;border:2px solid #ddd;width:68%;max-width:230px;font-weight:800;text-align:center;text-transform:uppercase;font-size:15px}
 .check button{background:#ea580c;color:#fff;border:0;padding:13px 20px;border-radius:10px;font-weight:900;margin-left:6px;cursor:pointer}
@@ -52,6 +54,11 @@ h2{font-size:21px;margin:24px 0 12px;color:#9a3412}
 <b>SK-82 RESULT<br>DECLARED ✅</b>
 <p>1st Prize <b style="color:#fbbf24;font-size:18px">RZ 810864</b> - ₹1 Crore<br>KOTTAYAM</p>
 <span class="tag">● LIVE RESULT OUT</span>
+</div>
+
+<div class="voice">
+<p id="voiceText" style="font-size:15px;font-weight:700;margin-bottom:12px">Suvarna Keralam SK-82 Result. 1st Prize 1 Crore, Ticket Number RZ 810864, Kottayam. 2nd Prize 30 Lakh, RN 117525. 3rd Prize 5 Lakh, RZ 927420.</p>
+<button onclick="speakResult()">🔊 Result Kelkkan Ivide Click Cheyyu</button>
 </div>
 
 <p style="font-size:14px;color:#57534e;margin:14px 0;line-height:1.7">Innathe Suvarna Keralam SK-82 draw Gorky Bhavan il 3 manikku nadannu. Ninte ticket number ivide type cheythu nokkam.</p>
@@ -96,6 +103,14 @@ h2{font-size:21px;margin:24px 0 12px;color:#9a3412}
 </div>
 
 <script>
+function speakResult(){
+var text = document.getElementById('voiceText').innerText;
+var msg = new SpeechSynthesisUtterance(text);
+msg.lang = 'ml-IN';
+msg.rate = 0.9;
+window.speechSynthesis.cancel();
+window.speechSynthesis.speak(msg);
+}
 function chk(){
 var v=document.getElementById('t').value.trim().toUpperCase().replace(/\s+/g,' ');
 var r=document.getElementById('r');
