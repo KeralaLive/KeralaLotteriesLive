@@ -1,0 +1,14 @@
+first: AB 123456
+agent: Raju
+agency: T 1234
+place: Kochi
+second: CD 654321
+third: EF 112233
+consolation: MA 123456 MB 123456 MC 123456
+fourth: 0123 1456 2789 3344
+fifth:
+sixth:
+seventh:
+eighth:
+ninth:
+pdf:
