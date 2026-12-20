@@ -1,0 +1,15 @@
+name: Sync .in to .vip
+on:
+  push:
+    branches: [main]
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push to .vip repo
+        run: |
+          git remote add vip https://x-access-token:${{ secrets.SYNC_TOKEN }}@github.com/KeralaLive/KeralaLottery.git
+          git push vip main:main --force
