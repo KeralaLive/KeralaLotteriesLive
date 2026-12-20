@@ -1,11 +1,11 @@
-first: Test 99999
-agent: Raju
-agency: T 1234
-place: Kochi
-second: CD 654321
-third: EF 112233
-consolation: MA 123456 MB 123456 MC 123456
-fourth: 0123 1456 2789 3344
+first: Loading...!
+agent: Loading..!
+agency: 
+place: Coming Soon
+second: Result Soon
+third: Result Soon
+consolation: Result Soon
+fourth: Result Soon
 fifth:
 sixth:
 seventh:
