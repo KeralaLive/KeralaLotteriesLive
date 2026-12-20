@@ -1,16 +1,25 @@
-name: Sync .in to .vip
+name: Sync to .vip repo
+
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
+
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout .in repo
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
+
       - name: Push to .vip repo
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote remove vip || true
           git remote add vip https://x-access-token:${{ secrets.SYNC_TOKEN }}@github.com/KeralaLive/KeralaLottery.git
           git push vip main:main --force
