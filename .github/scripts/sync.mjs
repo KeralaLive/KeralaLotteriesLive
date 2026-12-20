@@ -12,42 +12,63 @@ function listHtml(dir) {
   return out;
 }
 
+const allowedKeys = new Set([
+  'status', 'first', 'agent', 'agency', 'place',
+  'second', 'third', 'consolation',
+  'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'pdf'
+]);
+
 const activeRe = /<!--\s*SYNC:ACTIVE\s*-->/i;
 const markerRe = /<!--\s*SYNC:([a-zA-Z0-9_-]+)\s*-->([\s\S]*?)<!--\s*\/SYNC:\1\s*-->/g;
 
-const activeSources = listHtml('source').filter((f) =>
-  activeRe.test(fs.readFileSync(f, 'utf8'))
-);
-
-if (activeSources.length === 0) {
-  console.log('No source HTML has <!--SYNC:ACTIVE-->');
+const txtPath = path.join('source', 'result.txt');
+if (!fs.existsSync(txtPath)) {
+  console.log('result.txt not found.');
   process.exit(0);
 }
 
+const lines = fs.readFileSync(txtPath, 'utf8').replace(/\r\n/g, '\n').split('\n');
 const values = new Map();
-const srcHtml = fs.readFileSync(activeSources[0], 'utf8');
-let m;
-while ((m = markerRe.exec(srcHtml)) !== null) {
-  values.set(m[1], m[2]);
-}
-console.log('Source:', activeSources[0], '| Keys:', [...values.keys()].join(', '));
+let currentKey = null;
 
-let updatedCount = 0;
-for (const tf of listHtml('target')) {
-  const html = fs.readFileSync(tf, 'utf8');
-  if (!activeRe.test(html)) continue;
-  let changed = false;
-  const next = html.replace(markerRe, (full, key, oldVal) => {
-    if (!values.has(key)) return full;
-    const newVal = values.get(key);
-    if (newVal === oldVal) return full;
-    changed = true;
-    return `<!--SYNC:${key}-->${newVal}<!--/SYNC:${key}-->`;
-  });
-  if (changed) {
-    fs.writeFileSync(tf, next, 'utf8');
-    console.log('Updated:', tf);
-    updatedCount++;
+for (const line of lines) {
+  const match = line.match(/^([a-zA-Z]+)\s*:\s*(.*)$/);
+  if (match && allowedKeys.has(match[1].toLowerCase())) {
+    currentKey = match[1].toLowerCase();
+    values.set(currentKey, match[2].trim());
+  } else if (currentKey && line.trim()) {
+    const prev = values.get(currentKey) || '';
+    values.set(currentKey, prev ? `${prev} ${line.trim()}` : line.trim());
   }
 }
-console.log('Done. Updated files:', updatedCount);
+
+for (const [k, v] of [...values.entries()]) {
+  if (!v) values.delete(k);
+}
+
+console.log('Keys from result.txt:', [...values.keys()].join(', '));
+
+function applySync(dir) {
+  let count = 0;
+  for (const file of listHtml(dir)) {
+    const html = fs.readFileSync(file, 'utf8');
+    if (!activeRe.test(html)) continue;
+    let changed = false;
+    const next = html.replace(markerRe, (full, key, oldVal) => {
+      const k = key.toLowerCase();
+      if (!values.has(k)) return full;
+      const newVal = values.get(k);
+      if (newVal === oldVal) return full;
+      changed = true;
+      return `<!--SYNC:${key}-->${newVal}<!--/SYNC:${key}-->`;
+    });
+    if (changed) {
+      fs.writeFileSync(file, next, 'utf8');
+      console.log('Updated:', file);
+      count++;
+    }
+  }
+  return count;
+}
+
+console.log('Done. .in updated:', applySync('source'), '| .vip updated:', applySync('target'));
