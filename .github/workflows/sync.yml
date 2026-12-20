@@ -1,9 +1,10 @@
-name: Sync to .vip repo
+name: Sync Numbers to .vip
 
 on:
   push:
-    branches:
-      - main
+    branches: [ main ]
+    paths:
+      - '*.html'
   workflow_dispatch:
 
 jobs:
@@ -13,13 +14,71 @@ jobs:
       - name: Checkout .in repo
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-          persist-credentials: false
+          path: source
+
+      - name: Checkout .vip repo
+        uses: actions/checkout@v4
+        with:
+          repository: KeralaLive/KeralaLottery
+          token: ${{ secrets.SYNC_TOKEN }}
+          path: target
+
+      - name: Sync HTML winning numbers only
+        run: |
+          node --input-type=module << 'EOF'
+          import fs from 'node:fs';
+          import path from 'node:path';
+
+          const listHtml = (dir) =>
+            fs.readdirSync(dir)
+              .filter((f) => f.endsWith('.html'))
+              .map((f) => path.join(dir, f));
+
+          const activeRe = /<!--\s*SYNC:ACTIVE\s*-->/i;
+          const markerRe = /<!--\s*SYNC:([a-zA-Z0-9_-]+)\s*-->([\s\S]*?)<!--\s*\/SYNC:\1\s*-->/g;
+
+          const activeSources = listHtml('source').filter((f) =>
+            activeRe.test(fs.readFileSync(f, 'utf8'))
+          );
+
+          if (activeSources.length === 0) {
+            console.log('No source HTML has <!--SYNC:ACTIVE-->');
+            process.exit(0);
+          }
+
+          const values = new Map();
+          const srcHtml = fs.readFileSync(activeSources[0], 'utf8');
+          let m;
+          while ((m = markerRe.exec(srcHtml)) !== null) {
+            values.set(m[1], m[2]);
+          }
+          console.log('Source:', activeSources[0], 'Keys:', [...values.keys()].join(', '));
+
+          let updatedCount = 0;
+          for (const tf of listHtml('target')) {
+            const html = fs.readFileSync(tf, 'utf8');
+            if (!activeRe.test(html)) continue;
+            let changed = false;
+            const next = html.replace(markerRe, (full, key, oldVal) => {
+              if (!values.has(key)) return full;
+              const newVal = values.get(key);
+              if (newVal === oldVal) return full;
+              changed = true;
+              return `<!--SYNC:${key}-->${newVal}<!--/SYNC:${key}-->`;
+            });
+            if (changed) {
+              fs.writeFileSync(tf, next, 'utf8');
+              console.log('Updated:', tf);
+              updatedCount++;
+            }
+          }
+          console.log('Done. Updated files:', updatedCount);
+          EOF
 
       - name: Push to .vip repo
         run: |
+          cd target
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git remote remove vip || true
-          git remote add vip https://x-access-token:${{ secrets.SYNC_TOKEN }}@github.com/KeralaLive/KeralaLottery.git
-          git push vip main:main --force
+          git add -A
+          git diff --staged --quiet || (git commit -m "Auto-sync winning numbers from .in" && git push)
