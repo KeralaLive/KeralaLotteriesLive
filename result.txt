@@ -3,7 +3,7 @@ agent: Loading..!
 agency: 
 place: Coming Soon
 second: BM 705057
-third: Result Soon
+third: BG 819853
 consolation: Result Soon
 fourth: Result Soon
 fifth:
