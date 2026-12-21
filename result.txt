@@ -1,4 +1,4 @@
-first: Coming Soon..
+first: Coming Soon..!!!!
 agent: Loading..!
 agency: 
 place: Coming Soon
