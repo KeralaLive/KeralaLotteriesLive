@@ -20,6 +20,12 @@ const allowedKeys = new Set([
 
 const activeRe = /<!--\s*SYNC:ACTIVE\s*-->/i;
 const markerRe = /<!--\s*SYNC:([a-zA-Z0-9_-]+)\s*-->([\s\S]*?)<!--\s*\/SYNC:\1\s*-->/g;
+const dateModifiedRe = /("dateModified"\s*:\s*")[^"]*(")/g;
+const articleModifiedRe = /(property="article:modified_time"\s+content=")[^"]*(")/g;
+
+const istNow = new Date(Date.now() + 5.5 * 60 * 60 * 1000)
+  .toISOString()
+  .slice(0, 19) + '+05:30';
 
 const txtPath = path.join('source', 'result.txt');
 if (!fs.existsSync(txtPath)) {
@@ -47,6 +53,7 @@ for (const [k, v] of [...values.entries()]) {
 }
 
 console.log('Keys from result.txt:', [...values.keys()].join(', '));
+console.log('Timestamp (IST):', istNow);
 
 function applySync(dir) {
   let count = 0;
@@ -63,8 +70,11 @@ function applySync(dir) {
       return `<!--SYNC:${key}-->${newVal}<!--/SYNC:${key}-->`;
     });
     if (changed) {
-      fs.writeFileSync(file, next, 'utf8');
-      console.log('Updated:', file);
+      const stamped = next
+        .replace(dateModifiedRe, `$1${istNow}$2`)
+        .replace(articleModifiedRe, `$1${istNow}$2`);
+      fs.writeFileSync(file, stamped, 'utf8');
+      console.log('Updated:', file, '| dateModified:', istNow);
       count++;
     }
   }
