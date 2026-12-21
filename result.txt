@@ -1,6 +1,6 @@
 first: BJ 834015
-agent: Loading..!
-agency: 
+agent: 
+agency: PALAKKADU
 place: Coming Soon
 second: BM 705057
 third: BG 819853
