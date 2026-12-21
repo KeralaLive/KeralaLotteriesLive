@@ -1,7 +1,7 @@
 first: BJ 834015
 agent: PRASAD P
-agency: PALAKKADU
-place: Coming Soon
+agency: P-4287
+place: PALAKKAD
 second: BM 705057
 third: BG 819853
 consolation: BA 834015, BB 834015, BC 834015, BD 834015, BE 834015, BF 834015, BG 834015, BH 834015, BI 834015, BK 834015, BL 834015
