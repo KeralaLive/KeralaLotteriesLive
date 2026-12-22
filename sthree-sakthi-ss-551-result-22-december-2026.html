@@ -62,39 +62,45 @@ h1{font-size:30px;line-height:1.2;margin:6px 0 14px}
 <div class="title">1st Prize - Rs 1 Crore</div>
 <div class="prize-box">
 <div class="prize-top">🏆 1ST PRIZE - Rs 1,00,00,000</div>
-<div class="num"><!--SYNC:first-->Result Awaited<!--/SYNC:first--></div>
+<div class="num"><!--SYNC:first-->--- ---<!--/SYNC:first--></div>
 <div class="info-box">
-<div class="info"><span>📍 PLACE</span><b><!--SYNC:place-->To be updated<!--/SYNC:place--></b></div>
-<div class="info"><span>👤 AGENT / AGENCY</span><b id="agentDisplay"><span id="syncAgent"><!--SYNC:agent-->To be updated<!--/SYNC:agent--></span> (<span id="syncAgency"><!--SYNC:agency-->To be updated<!--/SYNC:agency--></span>)</b></div>
+<div class="info"><span>📍 PLACE</span><b><!--SYNC:place-->Awaiting Result<!--/SYNC:place--></b></div>
+<div class="info"><span>👤 AGENT</span><b id="agentDisplay"><span id="syncAgent"><!--SYNC:agent-->Awaiting Result<!--/SYNC:agent--></span> (<span id="syncAgency"><!--SYNC:agency-->Awaiting Result<!--/SYNC:agency--></span>)</b></div>
 </div>
 </div>
 
 <div class="title">Second Prize - Rs 30 Lakh</div>
 <div class="prize-box">
 <div class="prize-top" style="background:#059669">2ND PRIZE - Rs 30,00,000</div>
-<div class="num small"><!--SYNC:second-->Awaited<!--/SYNC:second--></div>
-<div class="tier-subnote">Verify full series &amp; 6-digit number with Official Gazette</div>
+<div class="num small" id="syncSecond"><!--SYNC:second-->--- ---<!--/SYNC:second--></div>
+<div class="info-box" id="secondMeta">
+<div class="info"><span>👤 AGENT</span><b>Awaiting Result</b></div>
+<div class="info"><span>📍 PLACE</span><b>Awaiting Result</b></div>
+</div>
 </div>
 
 <div class="title">3rd Prize - Rs 5 Lakh</div>
 <div class="prize-box">
 <div class="prize-top" style="background:#2563EB">3RD PRIZE - Rs 5,00,000</div>
-<div class="num small"><!--SYNC:third-->Awaited<!--/SYNC:third--></div>
-<div class="tier-subnote">Verify full series &amp; 6-digit number with Official Gazette</div>
+<div class="num small" id="syncThird"><!--SYNC:third-->--- ---<!--/SYNC:third--></div>
+<div class="info-box" id="thirdMeta">
+<div class="info"><span>👤 AGENT</span><b>Awaiting Result</b></div>
+<div class="info"><span>📍 PLACE</span><b>Awaiting Result</b></div>
+</div>
 </div>
 
 <div class="title">Consolation Prize - Rs 5,000</div>
-<div class="list-box"><b>Numbers:</b> <div class="sync-grid-raw" style="display:inline"><!--SYNC:consolation-->Awaited<!--/SYNC:consolation--></div><br>Same number as 1st Prize in other 11 series - Rs 5,000 each</div>
+<div class="list-box"><b>Numbers:</b> <div class="sync-grid-raw" style="display:inline"><!--SYNC:consolation-->Awaiting Result<!--/SYNC:consolation--></div><br>Same number as 1st Prize in other 11 series - Rs 5,000 each</div>
 
-<div class="title">4th Prize - Rs 5,000</div><div class="list-box sync-grid-raw"><!--SYNC:fourth-->Awaited<!--/SYNC:fourth--></div>
-<div class="title">5th Prize - Rs 2,000</div><div class="list-box sync-grid-raw"><!--SYNC:fifth-->Awaited<!--/SYNC:fifth--></div>
-<div class="title">6th Prize - Rs 1,000</div><div class="list-box sync-grid-raw"><!--SYNC:sixth-->Awaited<!--/SYNC:sixth--></div>
-<div class="title">7th Prize - Rs 500</div><div class="list-box sync-grid-raw"><!--SYNC:seventh-->Awaited<!--/SYNC:seventh--></div>
-<div class="title">8th Prize - Rs 200</div><div class="list-box sync-grid-raw"><!--SYNC:eighth-->Awaited<!--/SYNC:eighth--></div>
-<div class="title">9th Prize - Rs 100</div><div class="list-box"><div class="sync-grid-raw"><!--SYNC:ninth-->Awaited<!--/SYNC:ninth--></div><div class="tier-subnote">4-digit ending numbers - Verify with official gazette.</div></div>
+<div class="title">4th Prize - Rs 5,000</div><div class="list-box sync-grid-raw"><!--SYNC:fourth-->Awaiting Result<!--/SYNC:fourth--></div>
+<div class="title">5th Prize - Rs 2,000</div><div class="list-box sync-grid-raw"><!--SYNC:fifth-->Awaiting Result<!--/SYNC:fifth--></div>
+<div class="title">6th Prize - Rs 1,000</div><div class="list-box sync-grid-raw"><!--SYNC:sixth-->Awaiting Result<!--/SYNC:sixth--></div>
+<div class="title">7th Prize - Rs 500</div><div class="list-box sync-grid-raw"><!--SYNC:seventh-->Awaiting Result<!--/SYNC:seventh--></div>
+<div class="title">8th Prize - Rs 200</div><div class="list-box sync-grid-raw"><!--SYNC:eighth-->Awaiting Result<!--/SYNC:eighth--></div>
+<div class="title">9th Prize - Rs 100</div><div class="list-box"><div class="sync-grid-raw"><!--SYNC:ninth-->Awaiting Result<!--/SYNC:ninth--></div><div class="tier-subnote">4-digit ending numbers - Verify with official gazette.</div></div>
 
 <div class="title">Official Result PDF</div>
-<div class="list-box" id="pdfSlot"><!--SYNC:pdf-->To be updated<!--/SYNC:pdf--></div>
+<div class="list-box" id="pdfSlot"><!--SYNC:pdf-->Awaiting Result<!--/SYNC:pdf--></div>
 
 <div class="title">FAQ - Sthree Sakthi SS-551</div>
 <div class="faq">
@@ -117,7 +123,7 @@ h1{font-size:30px;line-height:1.2;margin:6px 0 14px}
 (function(){
   function isPlaceholder(t){
     var s=(t||'').trim();
-    return !s||/^(awaited|result awaited|to be updated|pending|updating)$/i.test(s);
+    return !s||/^(awaited|awaiting result|result awaited|to be updated|pending|updating|[-–—\s]+)$/i.test(s);
   }
   function tokenize(raw){
     var clean=(raw||'').replace(/,/g,' ').trim();
@@ -136,10 +142,16 @@ h1{font-size:30px;line-height:1.2;margin:6px 0 14px}
   if(agEl&&cyEl&&disp){
     var ag=agEl.textContent.trim(), cy=cyEl.textContent.trim();
     var hasAg=!isPlaceholder(ag), hasCy=!isPlaceholder(cy);
-    if(!hasAg&&!hasCy) disp.textContent='To be updated';
+    if(!hasAg&&!hasCy) disp.textContent='Awaiting Result';
     else if(hasAg&&hasCy) disp.textContent=ag+' ('+cy+')';
     else disp.textContent=hasAg?ag:cy;
   }
+  [['syncSecond','secondMeta'],['syncThird','thirdMeta']].forEach(function(pair){
+    var numEl=document.getElementById(pair[0]), metaEl=document.getElementById(pair[1]);
+    if(numEl&&metaEl&&!isPlaceholder(numEl.textContent)){
+      metaEl.style.display='none';
+    }
+  });
   document.querySelectorAll('.sync-grid-raw').forEach(function(el){
     var toks=tokenize(el.textContent);
     if(!toks.length) return;
