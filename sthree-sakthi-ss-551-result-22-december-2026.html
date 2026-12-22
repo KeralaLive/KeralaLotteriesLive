@@ -73,8 +73,8 @@ h1{font-size:30px;line-height:1.2;margin:6px 0 14px}
 <div class="prize-top" style="background:#059669">2ND PRIZE - Rs 30,00,000</div>
 <div class="num small" id="syncSecond"><!--SYNC:second-->--- ---<!--/SYNC:second--></div>
 <div class="info-box" id="secondMeta">
-<div class="info"><span>👤 AGENT</span><b>Awaiting Result</b></div>
-<div class="info"><span>📍 PLACE</span><b>Awaiting Result</b></div>
+<div class="info"><span>👤 AGENT</span><b><!--SYNC:secondAgent-->Awaiting Result<!--/SYNC:secondAgent--></b></div>
+<div class="info"><span>📍 PLACE</span><b><!--SYNC:secondPlace-->Awaiting Result<!--/SYNC:secondPlace--></b></div>
 </div>
 </div>
 
@@ -83,8 +83,8 @@ h1{font-size:30px;line-height:1.2;margin:6px 0 14px}
 <div class="prize-top" style="background:#2563EB">3RD PRIZE - Rs 5,00,000</div>
 <div class="num small" id="syncThird"><!--SYNC:third-->--- ---<!--/SYNC:third--></div>
 <div class="info-box" id="thirdMeta">
-<div class="info"><span>👤 AGENT</span><b>Awaiting Result</b></div>
-<div class="info"><span>📍 PLACE</span><b>Awaiting Result</b></div>
+<div class="info"><span>👤 AGENT</span><b><!--SYNC:thirdAgent-->Awaiting Result<!--/SYNC:thirdAgent--></b></div>
+<div class="info"><span>📍 PLACE</span><b><!--SYNC:thirdPlace-->Awaiting Result<!--/SYNC:thirdPlace--></b></div>
 </div>
 </div>
 
@@ -145,12 +145,6 @@ h1{font-size:30px;line-height:1.2;margin:6px 0 14px}
     else if(hasAg&&hasCy) disp.textContent=ag+' ('+cy+')';
     else disp.textContent=hasAg?ag:cy;
   }
-  [['syncSecond','secondMeta'],['syncThird','thirdMeta']].forEach(function(pair){
-    var numEl=document.getElementById(pair[0]), metaEl=document.getElementById(pair[1]);
-    if(numEl&&metaEl&&!isPlaceholder(numEl.textContent)){
-      metaEl.style.display='none';
-    }
-  });
   document.querySelectorAll('.sync-grid-raw').forEach(function(el){
     var toks=tokenize(el.textContent);
     if(!toks.length) return;
