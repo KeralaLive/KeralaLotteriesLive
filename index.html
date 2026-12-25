@@ -735,13 +735,11 @@
         </div>
 
         <div class="toolbar">
-          <div class="tabs" role="tablist" aria-label="Filter draws">
-            <button type="button" class="tab-btn active" onclick="setDayFilter('all', this)">All</button>
-            <button type="button" class="tab-btn" onclick="setDayFilter('early', this)">Mon–Wed</button>
-            <button type="button" class="tab-btn" onclick="setDayFilter('late', this)">Thu–Sun</button>
-          </div>
-          <input type="search" id="drawSearch" class="search-input" placeholder="Search lottery, code, date..." aria-label="Search recent results" oninput="applyDrawFilters()" />
-        </div>
+        <div class="tabs" role="group" aria-label="Filter draws">
+  <button type="button" class="tab-btn active" aria-pressed="true" onclick="setDayFilter('all', this)">All</button>
+  <button type="button" class="tab-btn" aria-pressed="false" onclick="setDayFilter('early', this)">Mon–Wed</button>
+  <button type="button" class="tab-btn" aria-pressed="false" onclick="setDayFilter('late', this)">Thu–Sun</button>
+</div>
 
         <!-- Auto-updated by KL Direct Admin (+ New Draw) -->
         <div id="drawList" class="results-stack">
@@ -966,12 +964,17 @@
 
     function setDayFilter(group, btn) {
       activeDayFilter = group;
-      visibleLimit = PAGE_SIZE;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      applyDrawFilters();
-    }
-
+    function setDayFilter(group, btn) {
+  activeDayFilter = group;
+  visibleLimit = PAGE_SIZE;
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-pressed', 'false');
+  });
+  btn.classList.add('active');
+  btn.setAttribute('aria-pressed', 'true');
+  applyDrawFilters();
+}  
     function showMoreDraws() {
       visibleLimit += PAGE_SIZE;
       applyDrawFilters();
