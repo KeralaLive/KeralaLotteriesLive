@@ -154,4 +154,886 @@
       border-bottom: 3px solid var(--rose-600);
     }
     .hero-grid {
-      display
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-300);
+      letter-spacing: 0.03em;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.028em;
+      text-wrap: balance;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+    .hero-sub {
+      font-size: 15.5px;
+      color: #dcf2e9;
+      max-width: 54ch;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: var(--rose-600);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(6, 59, 43, 0.35);
+      transition: background 150ms ease, transform 150ms ease;
+    }
+    .btn-primary:hover { background: var(--rose-700); transform: translateY(-1px); }
+    .hero-link {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #fefce8;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.65);
+      padding-bottom: 2px;
+      white-space: nowrap;
+    }
+    .hero-link:hover { color: var(--gold-300); border-color: var(--gold-300); }
+
+    /* Hero Snapshot Card */
+    .snapshot {
+      background: rgba(6, 59, 43, 0.9);
+      border: 1px solid var(--pine-line);
+      border-top: 3px solid var(--gold-400);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .snap-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--gold-300);
+      margin-bottom: 6px;
+    }
+    .snap-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+    .snap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--pine-line);
+    }
+    .snap-k { font-size: 12px; color: #b7e1d1; margin-bottom: 2px; }
+    .snap-v {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+    .snap-bumper {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--pine-line);
+      font-size: 13px;
+      color: #dcf2e9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .snap-bumper strong { color: #ffffff; font-weight: 700; }
+
+    /* Main Workspace Grid */
+    .main-section { padding: 40px 0 48px; }
+    .portal-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--pine-900);
+    }
+    .section-sub { font-size: 13.5px; color: var(--muted); }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface);
+      border: 1px solid var(--pine-border);
+      border-radius: 999px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--pine-900);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 32px;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .tab-btn.active {
+      background: var(--pine-900);
+      color: #ffffff;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 210px;
+      max-width: 290px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border: 1.5px solid var(--pine-900);
+      border-radius: 999px;
+      background: var(--surface);
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .search-input::placeholder { color: #64748b; }
+
+    /* Result Cards (#drawList auto-updated by KL Direct Admin) */
+    .results-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ledger-row {
+      background: var(--surface);
+      border: 1px solid var(--pine-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) auto auto;
+      align-items: center;
+      gap: 18px;
+      transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    }
+    .ledger-row:has(.is-latest) {
+      background: linear-gradient(125deg, var(--rose-50) 0%, #ffffff 55%, var(--pine-soft) 100%);
+      border: 1.5px solid var(--rose-600);
+      box-shadow: 0 4px 16px rgba(217, 27, 76, 0.08);
+    }
+    .ledger-row:hover {
+      border-color: var(--pine-700);
+      transform: translateY(-1px);
+    }
+    .ledger-row:has(.is-latest):hover {
+      border-color: var(--rose-700);
+    }
+    .ledger-row[hidden] { display: none; }
+    .ledger-title-wrap { min-width: 0; }
+    .ledger-title {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 17.5px;
+      font-weight: 800;
+      text-decoration: none;
+      color: var(--pine-900);
+      letter-spacing: -0.01em;
+    }
+    .ledger-title:hover { color: var(--rose-600); }
+    .ledger-meta {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .ledger-meta .latest-tag {
+      color: var(--rose-600);
+      font-weight: 800;
+    }
+    .ledger-date {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .ledger-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--pine-soft);
+      color: var(--pine-900);
+      border: 1px solid var(--pine-border);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .ledger-action:hover {
+      background: var(--pine-900);
+      border-color: var(--pine-900);
+      color: #ffffff;
+    }
+    .ledger-action.is-latest {
+      background: var(--rose-600);
+      border-color: var(--rose-600);
+      color: #ffffff;
+    }
+    .ledger-action.is-latest:hover {
+      background: var(--rose-700);
+      border-color: var(--rose-700);
+    }
+    .empty-msg {
+      display: none;
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .show-more-wrap {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .show-more-wrap[hidden] { display: none; }
+    .show-more-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: 1.5px solid var(--pine-800);
+      background: var(--surface);
+      color: var(--pine-900);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .show-more-btn:hover {
+      background: var(--pine-900);
+      border-color: var(--pine-900);
+      color: #ffffff;
+    }
+
+    /* Right Utility Rail */
+    .rail { display: flex; flex-direction: column; gap: 20px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--pine-border);
+      border-top: 3px solid var(--pine-800);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .panel.is-rose { border-top-color: var(--rose-600); }
+    .panel.is-rose h3 { color: var(--rose-600); }
+    .panel h3 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--pine-900);
+      margin-bottom: 4px;
+    }
+    .panel-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+    .calc-label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+    .calc-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .preset-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      min-height: 30px;
+    }
+    .preset-btn:hover { color: var(--pine-900); border-color: var(--pine-800); background: var(--pine-soft); }
+    .calc-rows {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+    }
+    .calc-line { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); }
+    .calc-line strong {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .calc-line.total {
+      border-top: 1px solid var(--line);
+      padding-top: 9px;
+      margin-top: 2px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .calc-line.total strong { color: var(--pine-800); font-size: 15.5px; }
+    .calc-note { margin-top: 10px; font-size: 11.5px; color: var(--subtle); line-height: 1.45; }
+
+    /* Compact Schedule Table */
+    .sched-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .sched-table th, .sched-table td {
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--rose-50);
+      text-align: left;
+    }
+    .sched-table tr:last-child td { border-bottom: none; }
+    .sched-table th { font-size: 11.5px; font-weight: 600; color: var(--subtle); }
+    .code-tag {
+      display: inline-block;
+      background: var(--pine-900);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12.5px; }
+
+    /* 3-Step Claim Guide Band */
+    .guide-band {
+      background: var(--surface);
+      border-top: 1px solid var(--rose-100);
+      padding: 44px 0;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 20px;
+    }
+    .guide-step-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--rose-600);
+      margin-bottom: 6px;
+    }
+    .guide-item h3 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--pine-900);
+    }
+    .guide-item p { font-size: 13.8px; color: var(--muted); line-height: 1.6; }
+
+    /* Deep Green Footer with Gold Links (matches live .in footer) */
+    .footer {
+      background: var(--pine-800);
+      color: #dcf2e9;
+      padding: 36px 0 42px;
+      font-size: 13px;
+      border-top: 3px solid var(--gold-400);
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 18px;
+    }
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .footer-brand .w-kerala { color: #ffffff; }
+    .footer-brand .w-lotteries { color: var(--rose-300); }
+    .footer-brand .w-live { color: var(--gold-400); }
+    .footer-brand .w-in { color: #dcf2e9; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+    .footer-links a { text-decoration: none; color: var(--gold-400); font-weight: 600; }
+    .footer-links a:hover { color: #ffffff; text-decoration: underline; }
+    .disclaimer {
+      font-size: 12px;
+      max-width: 82ch;
+      line-height: 1.65;
+      color: #dcf2e9;
+      background: rgba(6, 59, 43, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .portal-grid, .guide-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .topbar-inner {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px 16px;
+      }
+      .brand {
+        padding: 9px 18px;
+      }
+      .nav {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .nav a { font-size: 14px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding-left: 16px; padding-right: 16px; }
+      .hero { padding: 34px 0 38px; }
+      .ledger-row { grid-template-columns: 1fr; gap: 10px; padding: 16px; }
+      .ledger-action { width: 100%; }
+    }
+  </style>
+  <meta property="og:site_name" content="KeralaLotteriesLive.in" />
+</head>
+<body>
+  <div class="announce">LIVE · RESULT · <span>DAILY 3:00 PM RESULT</span></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://keralalotterieslive.in/">
+        <span class="w-kerala">Kerala</span><span class="w-lotteries">Lotteries</span><span class="w-live">Live</span><span class="w-in">.In</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#recent">Results</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#guide">Claim Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="hero-kicker">Gorky Bhavan · Thiruvananthapuram · 3:00 PM IST</p>
+        <h1>Kerala Lottery Results, Live And Structured For Fast Checking.</h1>
+        <p class="hero-sub">
+          Daily winning numbers from 3:00 PM IST, clean searchable draw history, and an instant payout estimator after agent commission and TDS.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://keralalotterieslive.in/suvarna-keralam-sk-83-result-25-december-2026.html">Open Latest Result (SK-83)</a>
+          <a class="hero-link" href="#recent">Browse archive</a>
+        </div>
+      </div>
+
+      <aside class="snapshot" aria-label="Draw Snapshot">
+        <div class="snap-label">Draw Schedule Overview</div>
+        <div class="snap-title">Daily ₹50 Weekly Draws</div>
+        <div class="snap-grid">
+          <div>
+            <div class="snap-k">Live Draw Start</div>
+            <div class="snap-v">3:00 PM IST</div>
+          </div>
+          <div>
+            <div class="snap-k">Official PDF</div>
+            <div class="snap-v">~4:30 PM IST</div>
+          </div>
+          <div>
+            <div class="snap-k">1st Prize</div>
+            <div class="snap-v">₹1 Crore</div>
+          </div>
+          <div>
+            <div class="snap-k">Claim Window</div>
+            <div class="snap-v">30 Days</div>
+          </div>
+        </div>
+        <div class="snap-bumper">
+          <span><strong>Christmas–New Year Bumper (BR-113)</strong> · ₹450 ticket</span>
+          <span class="mono" style="color:var(--gold-300);font-weight:700;">₹25 Cr · 1 Feb 2027</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main class="main-section" id="recent">
+    <div class="wrap portal-grid">
+      <div>
+        <div class="section-head">
+          <div>
+            <h2>Recent Results</h2>
+            <p class="section-sub">Updated automatically with every new draw.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="Filter draws">
+            <button type="button" class="tab-btn active" onclick="setDayFilter('all', this)">All</button>
+            <button type="button" class="tab-btn" onclick="setDayFilter('early', this)">Mon–Wed</button>
+            <button type="button" class="tab-btn" onclick="setDayFilter('late', this)">Thu–Sun</button>
+          </div>
+          <input type="search" id="drawSearch" class="search-input" placeholder="Search lottery, code, date..." aria-label="Search recent results" oninput="applyDrawFilters()" />
+        </div>
+
+        <!-- Auto-updated by KL Direct Admin (+ New Draw) -->
+        <div id="drawList" class="results-stack">
+          <article class="ledger-row" data-group="late" data-k="suvarna keralam sk-83 25-12-2026 25 december 2026 friday">
+            <div class="ledger-title-wrap">
+              <a class="ledger-title" href="https://keralalotterieslive.in/suvarna-keralam-sk-83-result-25-december-2026.html">Suvarna Keralam | SK-83</a>
+              <div class="ledger-meta">
+                <span class="latest-tag">Latest</span>
+                <span aria-hidden="true">·</span>
+                <span>1st Prize ₹1 Crore</span>
+                <span aria-hidden="true">·</span>
+                <span>Ticket ₹50</span>
+              </div>
+            </div>
+            <div class="ledger-date">25-12-2026 · Friday</div>
+            <a class="ledger-action is-latest" href="https://keralalotterieslive.in/suvarna-keralam-sk-83-result-25-december-2026.html">View Result</a>
+          </article>
+          <article class="ledger-row" data-group="late" data-k="karunya plus kn-655 24-12-2026 24 december 2026 thursday">
+            <div class="ledger-title-wrap">
+              <a class="ledger-title" href="https://keralalotterieslive.in/karunya-plus-kn-655-result-24-december-2026.html">Karunya Plus | KN-655</a>
+              <div class="ledger-meta">
+                <span>1st Prize ₹1 Crore</span>
+                <span aria-hidden="true">·</span>
+                <span>Ticket ₹50</span>
+              </div>
+            </div>
+            <div class="ledger-date">24-12-2026 · Thursday</div>
+            <a class="ledger-action" href="https://keralalotterieslive.in/karunya-plus-kn-655-result-24-december-2026.html">View Result</a>
+          </article>
+          <article class="ledger-row" data-group="early" data-k="dhanalekshmi dl-83 23-12-2026 23 december 2026 wednesday">
+            <div class="ledger-title-wrap">
+              <a class="ledger-title" href="https://keralalotterieslive.in/dhanalekshmi-dl-83-result-23-december-2026.html">Dhanalekshmi | DL-83</a>
+              <div class="ledger-meta">
+                <span>1st Prize ₹1 Crore</span>
+                <span aria-hidden="true">·</span>
+                <span>Ticket ₹50</span>
+              </div>
+            </div>
+            <div class="ledger-date">23-12-2026 · Wednesday</div>
+            <a class="ledger-action" href="https://keralalotterieslive.in/dhanalekshmi-dl-83-result-23-december-2026.html">View Result</a>
+          </article>
+          <article class="ledger-row" data-group="early" data-k="sthree sakthi ss-551 22-12-2026 22 december 2026 tuesday">
+            <div class="ledger-title-wrap">
+              <a class="ledger-title" href="https://keralalotterieslive.in/sthree-sakthi-ss-551-result-22-december-2026.html">Sthree Sakthi | SS-551</a>
+              <div class="ledger-meta">
+                <span>1st Prize ₹1 Crore</span>
+                <span aria-hidden="true">·</span>
+                <span>Ticket ₹50</span>
+              </div>
+            </div>
+            <div class="ledger-date">22-12-2026 · Tuesday</div>
+            <a class="ledger-action" href="https://keralalotterieslive.in/sthree-sakthi-ss-551-result-22-december-2026.html">View Result</a>
+          </article>
+
+          <article class="ledger-row" data-group="early" data-k="bhagyathara bt-85 21-12-2026 21 december 2026 monday">
+            <div class="ledger-title-wrap">
+              <a class="ledger-title" href="https://keralalotterieslive.in/bhagyathara-bt-85-result-21-december-2026.html">Bhagyathara | BT-85</a>
+              <div class="ledger-meta">
+                <span>1st Prize ₹1 Crore</span>
+                <span aria-hidden="true">·</span>
+                <span>Ticket ₹50</span>
+              </div>
+            </div>
+            <div class="ledger-date">21-12-2026 · Monday</div>
+            <a class="ledger-action" href="https://keralalotterieslive.in/bhagyathara-bt-85-result-21-december-2026.html">View Result</a>
+          </article>
+
+          <article class="ledger-row" data-group="late" data-k="samrudhi sm-86 20-12-2026 20 december 2026 sunday">
+            <div class="ledger-title-wrap">
+              <a class="ledger-title" href="https://keralalotterieslive.in/samrudhi-sm-86-result-20-december-2026.html">Samrudhi | SM-86</a>
+              <div class="ledger-meta">
+                <span>1st Prize ₹1 Crore</span>
+                <span aria-hidden="true">·</span>
+                <span>Ticket ₹50</span>
+              </div>
+            </div>
+            <div class="ledger-date">20-12-2026 · Sunday</div>
+            <a class="ledger-action" href="https://keralalotterieslive.in/samrudhi-sm-86-result-20-december-2026.html">View Result</a>
+          </article>
+
+          <article class="ledger-row" data-group="late" data-k="karunya kr-780 19-12-2026 19 december 2026 saturday">
+            <div class="ledger-title-wrap">
+              <a class="ledger-title" href="https://keralalotterieslive.in/19-12-2026-karunya-kr-780-result.html">Karunya | KR-780</a>
+              <div class="ledger-meta">
+                <span>1st Prize ₹1 Crore</span>
+                <span aria-hidden="true">·</span>
+                <span>Ticket ₹50</span>
+              </div>
+            </div>
+            <div class="ledger-date">19-12-2026 · Saturday</div>
+            <a class="ledger-action" href="https://keralalotterieslive.in/19-12-2026-karunya-kr-780-result.html">View Result</a>
+          </article>
+
+          <article class="ledger-row" data-group="late" data-k="samrudhi sm-85 13-12-2026 13 december 2026 sunday">
+            <div class="ledger-title-wrap">
+              <a class="ledger-title" href="https://keralalotterieslive.in/13-12-2026-samrudhi-sm-85-result.html">Samrudhi | SM-85</a>
+              <div class="ledger-meta">
+                <span>1st Prize ₹1 Crore</span>
+                <span aria-hidden="true">·</span>
+                <span>Ticket ₹50</span>
+              </div>
+            </div>
+            <div class="ledger-date">13-12-2026 · Sunday</div>
+            <a class="ledger-action" href="https://keralalotterieslive.in/13-12-2026-samrudhi-sm-85-result.html">View Result</a>
+          </article>
+
+          <article class="ledger-row" data-group="late" data-k="karunya kr-779 12-12-2026 12 december 2026 saturday">
+            <div class="ledger-title-wrap">
+              <a class="ledger-title" href="https://keralalotterieslive.in/12-12-2026-karunya-kr-779-result.html">Karunya | KR-779</a>
+              <div class="ledger-meta">
+                <span>1st Prize ₹1 Crore</span>
+                <span aria-hidden="true">·</span>
+                <span>Ticket ₹50</span>
+              </div>
+            </div>
+            <div class="ledger-date">12-12-2026 · Saturday</div>
+            <a class="ledger-action" href="https://keralalotterieslive.in/12-12-2026-karunya-kr-779-result.html">View Result</a>
+          </article>
+        </div>
+        <div id="emptyState" class="empty-msg">No matching draw found. Try another name, draw code, or date.</div>
+        <div id="showMoreWrap" class="show-more-wrap" hidden>
+          <button type="button" id="showMoreBtn" class="show-more-btn" onclick="showMoreDraws()">Show More Results</button>
+        </div>
+      </div>
+
+      <aside class="rail">
+        <section class="panel" id="calculator" aria-label="Prize Tax Calculator">
+          <h3>Prize Payout Calculator</h3>
+          <p class="panel-sub">Estimate net amount after commission &amp; TDS.</p>
+          <label class="calc-label" for="prizeInput">Gross Prize (INR)</label>
+          <input id="prizeInput" class="calc-input" type="number" min="0" step="100" value="10000000" oninput="updateTaxCalc()" />
+          <div class="presets">
+            <button type="button" class="preset-btn" onclick="setPrize(5000)">₹5K</button>
+            <button type="button" class="preset-btn" onclick="setPrize(500000)">₹5L</button>
+            <button type="button" class="preset-btn" onclick="setPrize(3000000)">₹30L</button>
+            <button type="button" class="preset-btn" onclick="setPrize(10000000)">₹1Cr</button>
+            <button type="button" class="preset-btn" onclick="setPrize(250000000)">₹25Cr</button>
+          </div>
+          <div class="calc-rows">
+            <div class="calc-line"><span>Agent (10% &gt; ₹5,000)</span><strong id="outAgent">₹10,00,000</strong></div>
+            <div class="calc-line"><span>Taxable balance</span><strong id="outBal">₹90,00,000</strong></div>
+            <div class="calc-line"><span>TDS (30% &gt; ₹10,000)</span><strong id="outTds">₹27,00,000</strong></div>
+            <div class="calc-line total"><span>Est. Net Payout</span><strong id="outNet">₹63,00,000</strong></div>
+          </div>
+          <p class="calc-note">Indicative estimate only; surcharge &amp; 4% cess may apply on high brackets.</p>
+        </section>
+
+        <section class="panel is-rose" id="schedule" aria-label="Weekly Draw Schedule">
+          <h3>Weekly Draw Schedule</h3>
+          <p class="panel-sub">All draws at 3:00 PM IST · ₹50 ticket.</p>
+          <table class="sched-table">
+            <thead>
+              <tr><th>Day</th><th>Lottery</th><th>Code</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Mon</td><td>Bhagyathara</td><td><span class="code-tag">BT</span></td></tr>
+              <tr><td>Tue</td><td>Sthree Sakthi</td><td><span class="code-tag">SS</span></td></tr>
+              <tr><td>Wed</td><td>Dhanalekshmi</td><td><span class="code-tag">DL</span></td></tr>
+              <tr><td>Thu</td><td>Karunya Plus</td><td><span class="code-tag">KN</span></td></tr>
+              <tr><td>Fri</td><td>Suvarna Keralam</td><td><span class="code-tag">SK</span></td></tr>
+              <tr><td>Sat</td><td>Karunya</td><td><span class="code-tag">KR</span></td></tr>
+              <tr><td>Sun</td><td>Samrudhi</td><td><span class="code-tag">SM</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <section class="guide-band" id="guide">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:0;">
+        <div>
+          <h2>Prize Verification &amp; Claim Checklist</h2>
+          <p class="section-sub">Three quick steps to verify and claim safely.</p>
+        </div>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-item">
+          <div class="guide-step-num">01. Verify PDF</div>
+          <h3>Cross-check the Gazette</h3>
+          <p>Always confirm your full series and 6-digit number against the official Kerala Lottery PDF published around 4:30 PM IST.</p>
+        </div>
+        <div class="guide-item">
+          <div class="guide-step-num">02. Keep Safe</div>
+          <h3>Sign within 30 days</h3>
+          <p>Keep the ticket flat and undamaged, sign the reverse side with your name and address, and file higher claims within 30 days.</p>
+        </div>
+        <div class="guide-item">
+          <div class="guide-step-num">03. Documents</div>
+          <h3>Carry valid ID proof</h3>
+          <p>Bring two passport-size photos, self-attested PAN and Aadhaar copies, bank passbook proof, and the stamped claim receipt.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand"><span class="w-kerala">Kerala</span><span class="w-lotteries">Lotteries</span><span class="w-live">Live</span><span class="w-in">.in</span></div>
+          <div style="margin-top:3px;font-size:12.5px;color:#b7e1d1;">Independent Kerala State Lottery results portal</div>
+        </div>
+        <div class="footer-links">
+          <a href="https://keralalotterieslive.in/about.html">About</a>
+          <a href="https://keralalotterieslive.in/contact.html">Contact</a>
+          <a href="https://keralalotterieslive.in/privacy-policy.html">Privacy</a>
+          <a href="https://keralalotterieslive.in/terms.html">Terms</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Disclaimer: KeralaLotteriesLive.in is an independent informational website and is not affiliated with the Directorate of Kerala State Lotteries or the Government of Kerala. Always verify results with the official Kerala Government Gazette.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const PAGE_SIZE = 10;
+    let activeDayFilter = 'all';
+    let visibleLimit = PAGE_SIZE;
+
+    function setDayFilter(group, btn) {
+      activeDayFilter = group;
+      visibleLimit = PAGE_SIZE;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyDrawFilters();
+    }
+
+    function showMoreDraws() {
+      visibleLimit += PAGE_SIZE;
+      applyDrawFilters();
+    }
+
+    function applyDrawFilters() {
+      const q = (document.getElementById('drawSearch').value || '').toLowerCase().trim();
+      const rows = Array.from(document.querySelectorAll('#drawList .ledger-row'));
+      const matched = [];
+
+      rows.forEach(row => {
+        const grp = row.getAttribute('data-group') || 'all';
+        const hay = (row.getAttribute('data-k') || '') + ' ' + (row.textContent || '').toLowerCase();
+        const isMatch = (activeDayFilter === 'all' || grp === activeDayFilter) && (!q || hay.includes(q));
+        if (isMatch) {
+          matched.push(row);
+        } else {
+          row.hidden = true;
+        }
+      });
+
+      const limit = q ? matched.length : visibleLimit;
+      matched.forEach((row, idx) => {
+        row.hidden = idx >= limit;
+      });
+
+      document.getElementById('emptyState').style.display = matched.length === 0 ? 'block' : 'none';
+      const wrap = document.getElementById('showMoreWrap');
+      const btn = document.getElementById('showMoreBtn');
+      const remaining = matched.length - limit;
+      if (!q && remaining > 0) {
+        wrap.hidden = false;
+        btn.textContent = 'Show More Results (' + remaining + ' more)';
+      } else {
+        wrap.hidden = true;
+      }
+    }
+
+    function formatInr(n) {
+      return '₹' + Math.round(n).toLocaleString('en-IN');
+    }
+
+    function setPrize(val) {
+      document.getElementById('prizeInput').value = String(val);
+      updateTaxCalc();
+    }
+
+    function updateTaxCalc() {
+      const raw = Number(document.getElementById('prizeInput').value);
+      const gross = Number.isFinite(raw) && raw > 0 ? raw : 0;
+      const agent = gross > 5000 ? gross * 0.10 : 0;
+      const balance = gross - agent;
+      const tds = balance > 10000 ? balance * 0.30 : 0;
+      const net = balance - tds;
+      document.getElementById('outAgent').textContent = formatInr(agent);
+      document.getElementById('outBal').textContent = formatInr(balance);
+      document.getElementById('outTds').textContent = formatInr(tds);
+      document.getElementById('outNet').textContent = formatInr(net);
+    }
+
+    applyDrawFilters();
+    updateTaxCalc();
+  </script>
+</body>
+</html>
