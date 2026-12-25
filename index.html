@@ -736,12 +736,11 @@
 
         <div class="toolbar">
           <div class="tabs" role="tablist" aria-label="Filter draws">
-            <button type="button" class="tab-btn active" onclick="setDayFilter('all', this)">All</button>
-            <button type="button" class="tab-btn" onclick="setDayFilter('early', this)">Mon–Wed</button>
-            <button type="button" class="tab-btn" onclick="setDayFilter('late', this)">Thu–Sun</button>
-          </div>
-          <input type="search" id="drawSearch" class="search-input" placeholder="Search lottery, code, date..." aria-label="Search recent results" oninput="applyDrawFilters()" />
-        </div>
+  <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="drawList" onclick="setDayFilter('all', this)">All</button>
+  <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="drawList" onclick="setDayFilter('early', this)">Mon–Wed</button>
+  <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="drawList" onclick="setDayFilter('late', this)">Thu–Sun</button>
+</div>
+<input type="search" id="drawSearch" class="search-input" placeholder="Search lottery, code, date..." aria-label="Search recent results" oninput="applyDrawFilters()" />
 
         <!-- Auto-updated by KL Direct Admin (+ New Draw) -->
         <div id="drawList" class="results-stack">
@@ -965,12 +964,16 @@
     let visibleLimit = PAGE_SIZE;
 
     function setDayFilter(group, btn) {
-      activeDayFilter = group;
-      visibleLimit = PAGE_SIZE;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      applyDrawFilters();
-    }
+  activeDayFilter = group;
+  visibleLimit = PAGE_SIZE;
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-selected', 'false');
+  });
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected', 'true');
+  applyDrawFilters();
+}
 
     function showMoreDraws() {
       visibleLimit += PAGE_SIZE;
