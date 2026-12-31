@@ -3,15 +3,21 @@
 
   <url>
     <loc>https://keralalotterieslive.in/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://keralalotterieslive.in/karunya-plus-kn-656-result-31-december-2026.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <loc>https://keralalotterieslive.in/suvarna-keralam-sk-84-result-01-january-2027.html</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>hourly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://keralalotterieslive.in/karunya-plus-kn-656-result-31-december-2026.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://keralalotterieslive.in/dhanalekshmi-dl-84-result-30-december-2026.html</loc>
